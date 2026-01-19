@@ -1,0 +1,74 @@
+# Implementation Plan - Ranked
+
+## Goal Description
+Build "Ranked", a mobile-first, dark-mode-first social application focused on status awareness and self-evaluation. The app must adhere strictly to a philosophy of "minimal surface area" and "psychological weight," avoiding playful gamification.
+
+## Philosophy & Constraints
+> [!IMPORTANT]
+> **Anti-Goals**: No playful gamification, no beauty-rating mechanics, no utility-first UI, no startup-style onboarding.
+> **Design Principles**: App must be "screenshot-worthy", high signal-to-noise ratio.
+
+## Architecture
+- **Structure**: Component-based with strict separation of concerns (Presentation, Domain Logic, Ranking Engine, Brand System).
+- **Navigation**: Stack-based (Expo Router), Single-flow MVP. Future-ready for social graph and AI.
+- **Structure**: Component-based (Presentation, Domain, Ranking, Brand).
+- **Navigation**: Stack-based (Expo Router). Feature-based routing.
+- **State Management**: Server State (TanStack Query) + Local UI State (Zustand).
+- **Backend / Auth**: **REQUIRED** for viral scale. (Recommendation: Supabase for Relational Data + Realtime).
+- **Identity**: Robust Auth (Phone/Social) is critical for "Status" & "Ranking".
+- **Frontend**: React Native 0.81 (Expo ~54)
+- **Styling**: StyleSheet (Vanilla RN for minimal surface control)
+
+## Brand System
+- **Colors**: Base: Near-black. Contrast: Off-white/Neutral Gray. Accents: Minimal, tier-based only. No gradients.
+- **Typography**: Neutral sans-serif. Headlines: Bold, condensed. Body: Regular, calm. Avoid rounded/playful fonts.
+- **Logo**: Abstract sigil, vertical rank mark. No letters. Works in monochrome.
+- **Motion**: Ceremonial, restrained. Slow-medium duration. No bounce/confetti.
+
+## Core Interactions
+### Rank Reveal ("The Verdict Moment")
+- **Type**: State transition (not just a popup).
+- **Animation**: "Rank first, metrics second". Controlled tempo.
+- **Goal**: Emotional weight.
+
+### Sharing
+- **Philosophy**: Manual Screenshot is primary.
+- **UI**: Passive "Save/Share" hints.
+- **Anti-Patterns**: No native share sheet spam, no modal overload.
+
+## Proposed Changes
+
+### Infrastructure (Viral Scale)
+- **Backend Setup**: Initialize project (Supabase/Firebase).
+- **CI/CD**: Setup connection for seamless deployment.
+
+### Configuration
+#### [NEW] [app.json](file:///c:/Users/AKassahun/Desktop/mobileapps/ranked/ranked-app-frontend/ranked/app.json)
+- Configure for strict dark mode.
+- Set orientation to portrait only.
+
+### Folder Structure
+- `src/presentation` (Components, Screens)
+- `src/domain` (Business Logic, Models)
+- `src/ranking` (Ranking Engine)
+- `src/brand` (Theme, Assets, Design Tokens)
+
+### Design System Implementation
+#### [NEW] [src/brand/theme.ts](file:///c:/Users/AKassahun/Desktop/mobileapps/ranked/ranked-app-frontend/ranked/src/brand/theme.ts)
+- Define `colors` (OLED black, slate grays).
+- Define `typography` constants.
+- Define `motion` timing constants.
+
+### Components
+- `GlassContainer` (Subtle transparency)
+- `HeavyButton` (Tactile feel, haptics)
+- [RankMark](file:///c:/Users/AKassahun/Desktop/mobileapps/ranked/ranked-app-frontend/ranked/src/brand/RankMark.tsx#13-37) (The abstract logo component)
+- `VerdictReveal` (Animation controller for rank reveal)
+- `ScreenshotHint` (Subtle UI affordance)
+
+## Verification Plan
+### Automated Tests
+- `npm run test` for unit tests.
+### Manual Verification
+- Visual inspection of "dark mode correctness".
+- Verify "screenshot-worthiness" of the main feed.
